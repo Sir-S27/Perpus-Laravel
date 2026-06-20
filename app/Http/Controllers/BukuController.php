@@ -16,8 +16,8 @@ class BukuController extends Controller
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
                 $q->where('judul', 'like', '%' . $request->search . '%')
-                  ->orWhere('pengarang', 'like', '%' . $request->search . '%')
-                  ->orWhere('id_buku', 'like', '%' . $request->search . '%');
+                    ->orWhere('pengarang', 'like', '%' . $request->search . '%')
+                    ->orWhere('id_buku', 'like', '%' . $request->search . '%');
             });
         }
 
@@ -40,9 +40,11 @@ class BukuController extends Controller
         $kategoris = Kategori::all();
         $lastBook  = Book::latest()->first();
         $newId     = 'BK' . str_pad(
-                        ($lastBook ? (int) substr($lastBook->id_buku, 2) + 1 : 1),
-                        4, '0', STR_PAD_LEFT
-                     );
+            ($lastBook ? (int) substr($lastBook->id_buku, 2) + 1 : 1),
+            4,
+            '0',
+            STR_PAD_LEFT
+        );
         return view('page.buku.create', compact('kategoris', 'newId'));
     }
 
@@ -59,16 +61,10 @@ class BukuController extends Controller
             'edisi'         => 'nullable|integer|min:1',
             'media'         => 'nullable|string',
             'status'        => 'required|in:tersedia,dipinjam,rusak,hilang',
-            'cover'         => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'cover'         => 'nullable|url',
         ]);
 
-        $data = $request->except('cover');
-
-        if ($request->hasFile('cover')) {
-            $data['cover'] = $request->file('cover')->store('covers', 'public');
-        }
-
-        Book::create($data);
+        Book::create($request->all());
 
         return redirect()->route('buku.index')
             ->with('success', 'Buku berhasil ditambahkan!');
@@ -99,19 +95,10 @@ class BukuController extends Controller
             'edisi'         => 'nullable|integer|min:1',
             'media'         => 'nullable|string',
             'status'        => 'required|in:tersedia,dipinjam,rusak,hilang',
-            'cover'         => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'cover'         => 'nullable|url',
         ]);
 
-        $data = $request->except('cover');
-
-        if ($request->hasFile('cover')) {
-            if ($buku->cover) {
-                Storage::disk('public')->delete($buku->cover);
-            }
-            $data['cover'] = $request->file('cover')->store('covers', 'public');
-        }
-
-        $buku->update($data);
+        $buku->update($request->all());
 
         return redirect()->route('buku.index')
             ->with('success', 'Buku berhasil diperbarui!');
@@ -119,11 +106,7 @@ class BukuController extends Controller
 
     public function destroy(Book $buku)
     {
-        if ($buku->cover) {
-            Storage::disk('public')->delete($buku->cover);
-        }
         $buku->delete();
-
         return redirect()->route('buku.index')
             ->with('success', 'Buku berhasil dihapus!');
     }

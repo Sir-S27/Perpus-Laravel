@@ -61,4 +61,10 @@ class KategoriController extends Controller
         return redirect()->route('kategori.index')
             ->with('success', 'Kategori berhasil dihapus!');
     }
+
+    public function show(Kategori $kategori)
+    {
+        $bukus = $kategori->books()->paginate(12);
+        return view('page.kategori.show', compact('kategori', 'bukus'));
+    }
 }

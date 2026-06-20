@@ -65,36 +65,34 @@
     <div class="card-head">
         <div>
             <div class="card-title">Buku Terbaru</div>
-            <div class="card-sub">Mambaca Hal Yang Menarik Secara Online</div>
+            <div class="card-sub">Koleksi terbaru perpustakaan</div>
         </div>
         <a href="{{ route('buku.index') }}" class="btn btn-primary btn-sm">
             <i class="bi bi-eye me-1"></i> Lihat Semua
         </a>
     </div>
     <div class="p-3">
-        <div class="row g-3">
+        <div class="d-flex flex-wrap gap-3">
             @forelse($recentBuku as $buku)
-            <div class="col-6 col-md-4 col-xl-3">
-                <div class="buku-card">
-                    @if($buku->cover)
-                        <img src="{{ asset('storage/' . $buku->cover) }}"
-                             alt="{{ $buku->judul }}" class="buku-cover">
-                    @else
-                        <div class="buku-cover-placeholder"
-                             style="background:linear-gradient(135deg,#1e293b,#0f172a);">
-                            <i class="bi bi-book-half"></i>
-                            <span>Tidak ada cover</span>
-                        </div>
-                    @endif
-                    <div class="buku-body">
-                        <div class="buku-judul" title="{{ $buku->judul }}">{{ $buku->judul }}</div>
-                        <div class="buku-author">{{ $buku->pengarang }}</div>
-                        <span class="badge-{{ $buku->status }}">{{ ucfirst($buku->status) }}</span>
+            <div class="buku-card">
+                @if($buku->cover)
+                    <img src="{{ $buku->cover }}" alt="{{ $buku->judul }}" class="buku-cover"
+                         onerror="this.parentElement.innerHTML='<div class=\'buku-cover-placeholder\' style=\'background:linear-gradient(135deg,#1e293b,#0f172a);\'><i class=\'bi bi-book-half\'></i><span>Tidak ada cover</span></div>'">
+                @else
+                    <div class="buku-cover-placeholder"
+                         style="background:linear-gradient(135deg,#1e293b,#0f172a);">
+                        <i class="bi bi-book-half"></i>
+                        <span>Tidak ada cover</span>
                     </div>
+                @endif
+                <div class="buku-body">
+                    <div class="buku-judul" title="{{ $buku->judul }}">{{ $buku->judul }}</div>
+                    <div class="buku-author">{{ $buku->pengarang }}</div>
+                    <span class="badge-{{ $buku->status }}">{{ ucfirst($buku->status) }}</span>
                 </div>
             </div>
             @empty
-            <div class="col-12 text-center py-5" style="color:#334155;">
+            <div class="w-100 text-center py-5" style="color:#334155;">
                 <i class="bi bi-inbox fs-2 d-block mb-2"></i>
                 Belum ada data buku
             </div>

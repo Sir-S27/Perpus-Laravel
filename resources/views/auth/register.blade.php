@@ -1,52 +1,54 @@
 <x-guest-layout>
+    <div class="auth-title">Buat Akun Baru</div>
+    <div class="auth-sub">Daftarkan diri kamu ke perpustakaan</div>
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+        <div class="mb-3">
+            <label>Nama Lengkap</label>
+            <input type="text" name="name" value="{{ old('name') }}"
+                   placeholder="Nama lengkap kamu..." required
+                   class="{{ $errors->get('name') ? 'is-invalid' : '' }}">
+            @foreach($errors->get('name') as $error)
+                <div class="text-danger mt-1">{{ $error }}</div>
+            @endforeach
         </div>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email" name="email" value="{{ old('email') }}"
+                   placeholder="email@example.com" required
+                   class="{{ $errors->get('email') ? 'is-invalid' : '' }}">
+            @foreach($errors->get('email') as $error)
+                <div class="text-danger mt-1">{{ $error }}</div>
+            @endforeach
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div class="mb-3">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Min 8 karakter" required
+                   class="{{ $errors->get('password') ? 'is-invalid' : '' }}">
+            @foreach($errors->get('password') as $error)
+                <div class="text-danger mt-1">{{ $error }}</div>
+            @endforeach
         </div>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        <div class="mb-4">
+            <label>Konfirmasi Password</label>
+            <input type="password" name="password_confirmation"
+                   placeholder="Ulangi password" required>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
+        <button type="submit" class="btn-auth">
+            <i class="bi bi-person-plus me-2"></i> Daftar Sekarang
+        </button>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
+        <hr class="auth-divider">
+
+        <div class="text-center">
+            <span style="font-size:12px;color:#475569;">Sudah punya akun?</span>
+            <a href="{{ route('login') }}" class="ms-1 fw-600">Masuk di sini</a>
         </div>
     </form>
 </x-guest-layout>

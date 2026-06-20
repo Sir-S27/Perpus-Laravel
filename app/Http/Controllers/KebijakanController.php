@@ -2,63 +2,56 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kebijakan;
 use Illuminate\Http\Request;
 
 class KebijakanController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $kebijakan = Kebijakan::first();
+        return view('page.kebijakan.index', compact('kebijakan'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        if (Kebijakan::count() > 0) {
+            return redirect()->route('kebijakan.index')
+                ->with('error', 'Kebijakan sudah ada, silahkan edit!');
+        }
+        return view('page.kebijakan.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'max_waktu_peminjaman' => 'required|integer|min:1',
+            'max_jml_buku'         => 'required|integer|min:1',
+            'denda'                => 'required|numeric|min:0',
+        ]);
+
+        Kebijakan::create($request->only('max_waktu_peminjaman', 'max_jml_buku', 'denda'));
+
+        return redirect()->route('kebijakan.index')
+            ->with('success', 'Kebijakan berhasil ditambahkan!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit(Kebijakan $kebijakan)
     {
-        //
+        return view('page.kebijakan.edit', compact('kebijakan'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, Kebijakan $kebijakan)
     {
-        //
-    }
+        $request->validate([
+            'max_waktu_peminjaman' => 'required|integer|min:1',
+            'max_jml_buku'         => 'required|integer|min:1',
+            'denda'                => 'required|numeric|min:0',
+        ]);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+        $kebijakan->update($request->only('max_waktu_peminjaman', 'max_jml_buku', 'denda'));
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('kebijakan.index')
+            ->with('success', 'Kebijakan berhasil diperbarui!');
     }
 }

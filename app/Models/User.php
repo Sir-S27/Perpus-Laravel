@@ -39,4 +39,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Book::class, 'user_id');
     }
+
+    public function transaksiAsAnggota()
+    {
+        return $this->hasMany(Transaksi::class, 'id_anggota');
+    }
 }
